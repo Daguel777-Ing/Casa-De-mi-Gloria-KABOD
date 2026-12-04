@@ -1,0 +1,646 @@
+/* ==========================================================================
+   Organigrama Institucional — Instituto Bíblico KABOD
+   ========================================================================== */
+
+:root {
+  --bg-page: #F2F5FA;
+  --surface-white: #FFFFFF;
+  --text-dark: #0F172A;
+  --text-muted: #475569;
+  --border-subtle: #DCE4F0;
+  --garnet-dark: #991B1B;
+  --garnet-main: #DC2626;
+  --blue-primary: #12438A;
+  --blue-vivid: #1D4ED8;
+  --emerald-dark: #15803D;
+  --emerald-main: #22C55E;
+  --gold-accent: #D4AF37;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-canvas: 0 20px 54px rgba(15, 36, 77, 0.1);
+  --shadow-node: 0 10px 24px rgba(15, 23, 42, 0.08);
+  --shadow-node-hover: 0 18px 36px rgba(15, 23, 42, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(155deg, #EEF3FA 0%, #F8FAFC 55%, #E7EFFA 100%);
+  color: var(--text-dark);
+  min-height: 100vh;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   LAYOUT Y BARRA SUPERIOR LIMPIA
+   ========================================================================== */
+.org-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3.5rem;
+}
+
+.org-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.topbar-logo-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1C1C1C;
+  padding: 2.5px;
+  border-radius: 11px;
+  border: 1.5px solid var(--gold-accent);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  flex-shrink: 0;
+}
+
+.topbar-logo {
+  height: 40px;
+  width: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+}
+
+.topbar-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--blue-primary);
+  line-height: 1.2;
+}
+
+.btn-exit {
+  min-height: 42px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: var(--text-dark);
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transition: transform 0.18s var(--ease-expo), border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-exit:hover {
+  transform: translateY(-2px);
+  border-color: var(--garnet-main);
+  color: var(--garnet-dark);
+  box-shadow: 0 8px 18px rgba(185, 28, 28, 0.12);
+}
+
+/* ==========================================================================
+   LIENZO DEL ORGANIGRAMA
+   ========================================================================== */
+.org-canvas {
+  background: var(--surface-white);
+  border: 2px solid #CBD5E1;
+  outline: 4px solid #FFFFFF;
+  outline-offset: -8px;
+  border-radius: 24px;
+  padding: 2.25rem 2rem 3rem;
+  box-shadow: var(--shadow-canvas);
+}
+
+.org-subtitle {
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 2.25rem;
+}
+
+.org-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.tree-level {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   NODOS DOBLE PLACA (ESTILO MODERNO FIEL A LA REFERENCIA)
+   ========================================================================== */
+.org-node {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 10px 0 0 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.25s var(--ease-expo);
+  animation: fadeSlideUp 0.6s var(--ease-expo) backwards;
+}
+
+.org-node:hover {
+  transform: translateY(-5px);
+}
+
+.node-plate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 12px;
+  bottom: 12px;
+  border-radius: 16px;
+  z-index: 0;
+  transition: transform 0.25s var(--ease-expo), box-shadow 0.25s ease;
+}
+
+.node-card {
+  position: relative;
+  z-index: 1;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 1.1rem 1.35rem;
+  box-shadow: var(--shadow-node);
+  transition: box-shadow 0.25s ease;
+}
+
+.org-node:hover .node-card {
+  box-shadow: var(--shadow-node-hover);
+}
+
+.node-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.25;
+}
+
+/* Nivel 1: DIRECTOR GENERAL (Rojo / Granate elegante + Foto Directores) */
+.org-node--director {
+  width: min(100%, 340px);
+  animation-delay: 0.05s;
+}
+
+.org-node--director .node-plate {
+  background: linear-gradient(135deg, var(--garnet-dark) 0%, var(--garnet-main) 100%);
+}
+
+.org-node--director .node-card {
+  border: 2px solid var(--garnet-main);
+  padding: 1.15rem 1.25rem 1rem;
+}
+
+.org-node--director:hover .node-card {
+  box-shadow: 0 20px 40px rgba(185, 28, 28, 0.22);
+}
+
+.node-badge-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  color: var(--garnet-dark);
+}
+
+.node-badge-row i {
+  font-size: 1rem;
+  color: var(--gold-accent);
+}
+
+.org-node--director .node-title {
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+  color: var(--garnet-dark);
+}
+
+.director-photo-wrap {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  background: #F8FAFC;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+}
+
+.director-photo {
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.4s var(--ease-expo);
+}
+
+.org-node--director:hover .director-photo {
+  transform: scale(1.03);
+}
+
+.director-caption {
+  padding: 0.5rem 0.75rem;
+  background: linear-gradient(135deg, #7F1D1D 0%, #991B1B 100%);
+  color: #FEF3C7;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Nivel 2: Supervisor Ejecutivo (Azul institucional) */
+.org-node--supervisor {
+  width: min(100%, 300px);
+  animation-delay: 0.15s;
+}
+
+.org-node--supervisor .node-plate {
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-vivid) 100%);
+}
+
+.org-node--supervisor .node-card {
+  border: 2px solid var(--blue-vivid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 1.05rem 1.35rem;
+}
+
+.org-node--supervisor:hover .node-card {
+  box-shadow: 0 18px 36px rgba(18, 67, 138, 0.22);
+}
+
+.org-node--supervisor .node-title {
+  font-size: 1.08rem;
+  color: var(--blue-primary);
+}
+
+.node-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.node-icon-box--blue {
+  background: #EFF6FF;
+  color: var(--blue-vivid);
+  border: 1px solid #BFDBFE;
+}
+
+.node-icon-box--green {
+  background: #F0FDF4;
+  color: var(--emerald-dark);
+  border: 1px solid #BBF7D0;
+}
+
+/* Nivel 3: 4 Coordinaciones (Verde / Esmeralda, sin fotos) */
+.tree-level--coords {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.coord-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.org-node--coord {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  animation-delay: 0.25s;
+}
+
+.org-node--coord .node-plate {
+  background: linear-gradient(135deg, #4ADE80 0%, #22C55E 100%);
+  opacity: 0.82;
+}
+
+.org-node--coord .node-card {
+  width: 100%;
+  border: 2px solid var(--emerald-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.15rem 0.9rem;
+}
+
+.org-node--coord:hover .node-card {
+  box-shadow: 0 18px 34px rgba(21, 128, 61, 0.2);
+}
+
+.org-node--coord .node-title {
+  font-size: 0.96rem;
+  color: #14532D;
+}
+
+/* ==========================================================================
+   CONECTORES JERÁRQUICOS ALINEADOS
+   ========================================================================== */
+.connector-v {
+  width: 3px;
+  height: 34px;
+  border-radius: 999px;
+}
+
+.connector-v--red {
+  background: linear-gradient(to bottom, var(--garnet-main), var(--blue-vivid));
+}
+
+.connector-branch {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.branch-stem {
+  width: 3px;
+  height: 30px;
+  background: linear-gradient(to bottom, var(--blue-vivid), var(--emerald-dark));
+}
+
+.branch-bar {
+  width: calc(75% + 0.9375rem + 3px);
+  height: 3px;
+  background: var(--emerald-dark);
+  border-radius: 999px;
+}
+
+.coord-drop {
+  width: 3px;
+  height: 26px;
+  background: var(--emerald-dark);
+}
+
+/* ==========================================================================
+   MODAL DE FUNCIONES DEL CARGO
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  padding: 1.25rem;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 490px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 26px 60px rgba(15, 23, 42, 0.34);
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.25s var(--ease-expo);
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.modal-header {
+  padding: 1.2rem 1.4rem;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 2px solid var(--gold-accent);
+}
+
+.modal-header--director {
+  background: linear-gradient(135deg, var(--garnet-dark) 0%, var(--garnet-main) 100%);
+}
+
+.modal-header--supervisor {
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-vivid) 100%);
+}
+
+.modal-header--coord {
+  background: linear-gradient(135deg, #14532D 0%, var(--emerald-dark) 100%);
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.modal-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #FEF3C7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.modal-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #FDE68A;
+}
+
+.modal-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.22rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.16s ease;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.modal-body {
+  padding: 1.45rem;
+}
+
+.role-summary {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.role-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.role-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.role-list i {
+  margin-top: 0.2rem;
+  color: var(--blue-primary);
+  flex-shrink: 0;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .org-node,
+  .director-photo,
+  .btn-exit {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVIDAD (TABLET Y MÓVIL)
+   ========================================================================== */
+@media (max-width: 920px) {
+  .org-canvas {
+    padding: 1.75rem 1.25rem 2.25rem;
+  }
+
+  .branch-bar {
+    display: none;
+  }
+
+  .branch-stem {
+    height: 26px;
+  }
+
+  .tree-level--coords {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    gap: 0.9rem;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--emerald-dark);
+  }
+
+  .coord-branch {
+    position: relative;
+    align-items: stretch;
+  }
+
+  .coord-drop {
+    position: absolute;
+    left: -1.25rem;
+    top: 50%;
+    width: 1.25rem;
+    height: 3px;
+    transform: translateY(-50%);
+  }
+
+  .org-node--coord .node-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 0.95rem 1.1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .org-page {
+    padding: 1.25rem 0.9rem 2.5rem;
+  }
+
+  .org-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-exit {
+    align-self: flex-end;
+  }
+}

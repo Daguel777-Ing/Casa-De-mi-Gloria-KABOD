@@ -1,0 +1,521 @@
+/* ==========================================================================
+   Solicitud de Constancias — Instituto Bíblico KABOD
+   ========================================================================== */
+
+:root {
+  --blue-deep: #0E3572;
+  --blue-primary: #12438A;
+  --blue-vivid: #2563EB;
+  --gold-main: #D4AF37;
+  --gold-light: #F3D97E;
+  --red-exit: #DC2626;
+  --red-exit-hover: #B91C1C;
+  --surface-white: #FFFFFF;
+  --text-dark: #0F172A;
+  --text-muted: #475569;
+  --border-input: #CBD5E1;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-card: 0 24px 60px rgba(15, 36, 77, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text-dark);
+  min-height: 100vh;
+  background: linear-gradient(145deg, #E8F0FB 0%, #F4F7FC 48%, #DDE8F8 100%);
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 18%, rgba(37, 99, 235, 0.12) 0%, rgba(37, 99, 235, 0) 45%),
+    radial-gradient(circle at 85% 82%, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0) 45%);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-main);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL Y TARJETA PREMIUM
+   ========================================================================== */
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 2.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.35s ease, transform 0.35s var(--ease-expo);
+}
+
+body.modal-active .page-wrapper {
+  filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.constancia-card {
+  width: 100%;
+  max-width: 620px;
+  background: var(--surface-white);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  box-shadow: var(--shadow-card);
+}
+
+/* Cabecera institucional azul + borde dorado */
+.card-header {
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, var(--blue-primary) 0%, #1B5BB5 100%);
+  border-bottom: 3px solid var(--gold-main);
+  color: #FFFFFF;
+}
+
+.card-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card-logo-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1C1C1C;
+  padding: 2.5px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gold-main);
+  box-shadow: 0 6px 14px rgba(8, 25, 58, 0.32);
+  flex-shrink: 0;
+}
+
+.card-logo {
+  height: 46px;
+  width: auto;
+  border-radius: 9px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+
+.card-subtitle {
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   FORMULARIO Y CAMPOS CON ÍCONOS
+   ========================================================================== */
+.constancia-form {
+  padding: 1.85rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-group label,
+.field-group-label {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--blue-primary);
+}
+
+.input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.9rem;
+  color: #64748B;
+  font-size: 0.95rem;
+  pointer-events: none;
+  transition: color 0.18s ease;
+}
+
+.input-icon-wrap input,
+.date-row select,
+.date-row input {
+  width: 100%;
+  min-height: 45px;
+  border: 1.5px solid var(--border-input);
+  border-radius: 11px;
+  background: #F8FAFC;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.input-icon-wrap input {
+  padding: 0.65rem 0.9rem 0.65rem 2.55rem;
+}
+
+.input-icon-wrap--compact input {
+  padding-left: 2.35rem;
+}
+
+.date-row {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  gap: 0.75rem;
+}
+
+.date-row select,
+.date-row > input {
+  padding: 0.65rem 0.85rem;
+}
+
+.input-icon-wrap input:focus,
+.date-row select:focus,
+.date-row input:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: var(--blue-vivid);
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.16),
+    0 0 0 1px rgba(212, 175, 55, 0.45);
+}
+
+.input-icon-wrap:focus-within .input-icon {
+  color: var(--blue-vivid);
+}
+
+.form-feedback {
+  display: none;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-feedback.is-error {
+  display: block;
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+}
+
+.form-feedback.is-success {
+  display: block;
+  background: #ECFDF5;
+  border: 1px solid #6EE7B7;
+  color: #065F46;
+}
+
+/* Botones inferiores */
+.form-actions {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn-action {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.82rem 1.4rem;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: transform 0.2s var(--ease-expo), box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-action--pdf {
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-vivid) 100%);
+  box-shadow: 0 10px 24px rgba(18, 67, 138, 0.28);
+}
+
+.btn-action--pdf::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.btn-action--pdf:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.36);
+}
+
+.btn-action--pdf:hover::before {
+  left: 145%;
+}
+
+.btn-action--exit {
+  background: var(--red-exit);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.2);
+}
+
+.btn-action--exit:hover {
+  background: var(--red-exit-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(220, 38, 38, 0.3);
+}
+
+/* ==========================================================================
+   MODALES SECUENCIALES (AVISO IMPORTANTE -> CÉDULA)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  padding: 1.25rem;
+  background: rgba(10, 25, 54, 0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 430px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 2rem 1.85rem 1.85rem;
+  text-align: center;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 28px 64px rgba(8, 22, 52, 0.32);
+  transform: translateY(16px) scale(0.96);
+  transition: transform 0.28s var(--ease-expo);
+}
+
+.modal-backdrop.is-open .modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.modal-badge {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 1rem;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.modal-badge--gold {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  color: #B45309;
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+}
+
+.modal-badge--blue {
+  background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+  color: var(--blue-primary);
+  border: 1.5px solid rgba(37, 99, 235, 0.35);
+}
+
+.modal-heading {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 0.65rem;
+}
+
+.modal-text {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.cedula-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  text-align: left;
+}
+
+.cedula-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.cedula-error {
+  min-height: 1.1em;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--red-exit);
+  text-align: center;
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.modal-actions--single {
+  grid-template-columns: minmax(0, 180px);
+  justify-content: center;
+}
+
+.btn-modal {
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: transform 0.18s var(--ease-expo), box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-modal--primary {
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-vivid) 100%);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+
+.btn-modal--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.36);
+}
+
+.btn-modal--muted {
+  background: #64748B;
+}
+
+.btn-modal--muted:hover {
+  background: #475569;
+  transform: translateY(-2px);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 2000;
+  padding: 0.88rem 1.2rem;
+  border-radius: 11px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-left: 4px solid var(--gold-main);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.2s ease, transform 0.24s var(--ease-expo), visibility 0.2s;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-wrapper,
+  .modal-box,
+  .btn-action,
+  .btn-action--pdf::before,
+  .btn-modal {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVIDAD
+   ========================================================================== */
+@media (max-width: 600px) {
+  .page-wrapper {
+    padding: 1.25rem 0.9rem 2.5rem;
+  }
+
+  .card-header {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .constancia-form {
+    padding: 1.35rem 1.25rem 1.5rem;
+  }
+
+  .date-row {
+    grid-template-columns: 1fr;
+  }
+}

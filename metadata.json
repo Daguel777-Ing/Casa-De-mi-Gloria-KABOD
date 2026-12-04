@@ -1,0 +1,6 @@
+{
+  "name": "Instituto Teológico REMA",
+  "description": "Portal institucional oficial del Instituto Teológico REMA — Servicios Digitales, Inscripciones, Consulta de Notas, Constancias y Galería de Sede.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

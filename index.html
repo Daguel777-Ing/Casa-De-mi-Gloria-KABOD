@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instituto Bíblico KABOD | Bible School</title>
+  <meta name="description" content="Portal institucional oficial del Instituto Bíblico KABOD — Bible School, Servicios Digitales, Inscripciones, Consulta de Notas, Constancias y Galería de Sede." />
+  <meta property="og:title" content="Instituto Bíblico KABOD" />
+  <meta property="og:description" content="Portal institucional oficial del Instituto Bíblico KABOD — Bible School | Excelencia Académica." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 1. ENCABEZADO (NAVBAR FIJO) -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-container">
+      <a href="#inicio" class="brand" aria-label="Inicio Instituto Bíblico KABOD">
+        <span class="brand-logo-frame">
+          <img src="assets/logo-kabod.jpg" alt="Logo Instituto Bíblico KABOD" class="brand-logo" />
+        </span>
+        <span class="brand-acronym">KABOD</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Menú principal">
+        <ul class="nav-list">
+          <li><a href="#quienes-somos" class="nav-link" data-modal="quienes-somos">QUIÉNES SOMOS</a></li>
+          <li><a href="#directiva" class="nav-link" data-modal="directiva">DIRECTIVA</a></li>
+          <li><a href="organigrama.html" target="_blank" rel="noopener noreferrer" class="nav-link">ORGANIGRAMA</a></li>
+          <li><a href="#pensum" class="nav-link" data-modal="pensum">PENSUM</a></li>
+          <li><a href="#graduaciones" class="nav-link" data-modal="graduaciones">GRADUACIONES</a></li>
+          <li><a href="#buzon" class="nav-link" data-modal="buzon">BUZÓN</a></li>
+          <li><a href="#nuestra-sede" class="nav-link">GALERÍA</a></li>
+          <li><a href="#contactos" class="nav-link" data-modal="contactos">CONTACTOS</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#quienes-somos" class="mobile-nav-link" data-modal="quienes-somos">QUIÉNES SOMOS</a></li>
+        <li><a href="#directiva" class="mobile-nav-link" data-modal="directiva">DIRECTIVA</a></li>
+        <li><a href="organigrama.html" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">ORGANIGRAMA</a></li>
+        <li><a href="#pensum" class="mobile-nav-link" data-modal="pensum">PENSUM</a></li>
+        <li><a href="#graduaciones" class="mobile-nav-link" data-modal="graduaciones">GRADUACIONES</a></li>
+        <li><a href="#buzon" class="mobile-nav-link" data-modal="buzon">BUZÓN</a></li>
+        <li><a href="#nuestra-sede" class="mobile-nav-link">GALERÍA</a></li>
+        <li><a href="#contactos" class="mobile-nav-link" data-modal="contactos">CONTACTOS</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. SECCIÓN HERO -->
+    <section class="hero" id="inicio" aria-labelledby="heroHeading">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="hero-content reveal">
+        <h1 class="hero-title" id="heroHeading">
+          <span class="hero-title-intro">BIENVENIDOS AL INSTITUTO BÍBLICO</span>
+          <span class="hero-title-main">KABOD</span>
+        </h1>
+        <p class="hero-subtitle">BIBLE SCHOOL | EXCELENCIA ACADÉMICA</p>
+        <div class="hero-actions">
+          <a href="#servicios-digitales" class="btn-hero" id="heroCta">
+            <span>EMPEZAR AHORA</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CONTENEDOR BLANCO REDONDEADO: SERVICIOS DIGITALES -->
+    <section class="services-section" id="servicios-digitales" aria-labelledby="servicesHeading">
+      <div class="section-container">
+        <h2 class="section-title reveal" id="servicesHeading">Servicios Digitales</h2>
+
+        <div class="services-wrapper reveal">
+          <!-- Fila superior: 3 botones -->
+          <div class="services-row-top">
+            <a
+              href="inscripciones.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="service-btn service-btn--green"
+            >
+              <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+              <span>INSCRIPCIONES</span>
+            </a>
+
+            <button
+              type="button"
+              class="service-btn service-btn--blue"
+              data-modal="consultar-notas"
+            >
+              <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+              <span>CONSULTAR NOTAS</span>
+            </button>
+
+            <a
+              href="constancias.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="service-btn service-btn--orange"
+            >
+              <i class="fa-solid fa-file-signature" aria-hidden="true"></i>
+              <span>CONSTANCIAS</span>
+            </a>
+          </div>
+
+          <!-- Fila inferior: 1 botón centrado con menú desplegable -->
+          <div class="services-row-bottom">
+            <div class="dropdown-wrapper" id="descargasWrapper">
+              <button
+                type="button"
+                class="service-btn service-btn--pink"
+                id="descargasBtn"
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls="descargasMenu"
+              >
+                <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
+                <span>DESCARGAS</span>
+                <i class="fa-solid fa-caret-down caret-icon" aria-hidden="true"></i>
+              </button>
+
+              <div class="dropdown-menu" id="descargasMenu" role="menu" aria-labelledby="descargasBtn">
+                <button type="button" class="dropdown-item dropdown-item--pdf" role="menuitem" data-download="planilla">
+                  <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                  <span>Planilla Inscripción</span>
+                </button>
+                <button type="button" class="dropdown-item dropdown-item--pensum" role="menuitem" data-download="pensum">
+                  <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                  <span>Pensum Académico</span>
+                </button>
+                <button type="button" class="dropdown-item dropdown-item--notas" role="menuitem" data-download="control-notas">
+                  <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                  <span>Control de Notas</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN NUESTRA SEDE (GALERÍA 2x2) -->
+    <section class="gallery-section" id="nuestra-sede" aria-labelledby="galleryHeading">
+      <div class="section-container">
+        <h2 class="section-title reveal" id="galleryHeading">Nuestra Sede</h2>
+
+        <div class="gallery-grid">
+          <button
+            type="button"
+            class="gallery-card reveal"
+            data-index="0"
+            data-src="assets/sede-1.svg"
+            data-title="Auditorio Principal"
+            data-caption="Espacio central para cátedras magistrales, congresos teológicos y cultos académicos."
+            aria-label="Ampliar imagen: Auditorio Principal"
+          >
+            <img src="assets/sede-1.svg" alt="Auditorio Principal del Instituto Bíblico KABOD" loading="lazy" />
+            <span class="gallery-overlay">
+              <span class="gallery-label">Auditorio Principal</span>
+              <span class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-card reveal"
+            data-index="1"
+            data-src="assets/sede-2.svg"
+            data-title="Aulas Académicas"
+            data-caption="Salones acondicionados para el estudio bíblico, seminarios de hermenéutica y formación ministerial."
+            aria-label="Ampliar imagen: Aulas Académicas"
+          >
+            <img src="assets/sede-2.svg" alt="Aulas Académicas del Instituto Bíblico KABOD" loading="lazy" />
+            <span class="gallery-overlay">
+              <span class="gallery-label">Aulas Académicas</span>
+              <span class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-card reveal"
+            data-index="2"
+            data-src="assets/sede-3.svg"
+            data-title="Biblioteca Teológica"
+            data-caption="Acervo de textos bíblicos, comentarios exegéticos, diccionarios y área de investigación."
+            aria-label="Ampliar imagen: Biblioteca Teológica"
+          >
+            <img src="assets/sede-3.svg" alt="Biblioteca Teológica del Instituto Bíblico KABOD" loading="lazy" />
+            <span class="gallery-overlay">
+              <span class="gallery-label">Biblioteca Teológica</span>
+              <span class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-card reveal"
+            data-index="3"
+            data-src="assets/sede-4.svg"
+            data-title="Actos de Graduación"
+            data-caption="Ceremonias solemnes de titulación y envío ministerial para cada nueva promoción."
+            aria-label="Ampliar imagen: Actos de Graduación"
+          >
+            <img src="assets/sede-4.svg" alt="Actos de Graduación del Instituto Bíblico KABOD" loading="lazy" />
+            <span class="gallery-overlay">
+              <span class="gallery-label">Actos de Graduación</span>
+              <span class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. FOOTER INSTITUCIONAL -->
+  <footer class="site-footer" id="footer-contacto">
+    <div class="footer-container reveal">
+      <p class="footer-brand">KABOD — Te Espera</p>
+
+      <div class="footer-socials" aria-label="Redes sociales de Instituto Bíblico KABOD">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram de KABOD">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook de KABOD">
+          <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X (Twitter) de KABOD">
+          <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p class="footer-copy">&copy; 2026 Instituto Bíblico KABOD</p>
+    </div>
+  </footer>
+
+  <!-- MODAL INSTITUCIONAL Y DE SERVICIOS DIGITALES -->
+  <div class="modal-backdrop" id="kabodModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon" id="modalIcon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+          <h3 class="modal-title" id="modalTitle">Servicio KABOD</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Cerrar ventana">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL PARA LA GALERÍA -->
+  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar galería">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+
+    <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" aria-label="Imagen anterior">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+    </button>
+
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightboxImg" class="lightbox-img" />
+      <figcaption class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </figcaption>
+    </figure>
+
+    <button type="button" class="lightbox-nav lightbox-nav--next" id="lightboxNext" aria-label="Imagen siguiente">
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

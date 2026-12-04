@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="Actos de Graduación del Instituto Bíblico KABOD">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12438A"/>
+      <stop offset="50%" stop-color="#1B5BB5"/>
+      <stop offset="100%" stop-color="#2B6CB0"/>
+    </linearGradient>
+    <linearGradient id="gold4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#FFC107"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#bg4)"/>
+  <!-- Subtle ceremonial framing lines -->
+  <rect x="40" y="36" width="720" height="488" rx="20" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+  <rect x="54" y="50" width="692" height="460" rx="14" fill="none" stroke="rgba(255,193,7,0.28)" stroke-width="1.5"/>
+  <!-- Ceremonial Seal Circle -->
+  <circle cx="400" cy="242" r="118" fill="rgba(11,37,82,0.55)" stroke="url(#gold4)" stroke-width="4"/>
+  <circle cx="400" cy="242" r="102" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <!-- Graduation Cap -->
+  <polygon points="400,162 496,204 400,246 304,204" fill="#FFFFFF"/>
+  <path d="M342 224 L342 266 Q400 294 458 266 L458 224 L400 250 Z" fill="#DBEAFE"/>
+  <!-- Tassel -->
+  <line x1="482" y1="210" x2="482" y2="262" stroke="#FFC107" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="482" cy="268" r="7" fill="#FFC107"/>
+  <!-- Diploma scroll below cap -->
+  <rect x="348" y="302" width="104" height="22" rx="11" fill="#FFFFFF"/>
+  <rect x="392" y="300" width="16" height="26" rx="2" fill="#FFC107"/>
+  <!-- Typography -->
+  <text x="400" y="410" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#FFFFFF" letter-spacing="2">PROMOCIÓN ACADÉMICA</text>
+  <text x="400" y="446" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#FDE68A" letter-spacing="3">EXCELENCIA Y FORMACIÓN MINISTERIAL</text>
+  <!-- Badge -->
+  <rect x="74" y="68" width="216" height="32" rx="6" fill="rgba(11,37,82,0.85)" stroke="rgba(255,193,7,0.55)" stroke-width="1"/>
+  <text x="182" y="89" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#FDE68A">GRADUACIONES · 04</text>
+</svg>

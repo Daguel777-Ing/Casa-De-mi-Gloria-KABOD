@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solicitud de Constancias | Instituto Bíblico KABOD</title>
+  <meta name="description" content="Solicitud y emisión digital de Constancias de Estudio del Instituto Bíblico KABOD." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Estilos dedicados -->
+  <link rel="stylesheet" href="css/constancias.css" />
+
+  <!-- jsPDF vía CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="js/constancias.js" defer></script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <main class="page-wrapper" id="pageWrapper">
+    <section class="constancia-card" aria-labelledby="cardHeading">
+      <!-- Cabecera institucional -->
+      <header class="card-header">
+        <div class="card-header-brand">
+          <span class="card-logo-frame">
+            <img src="assets/logo-kabod.jpg" alt="Logo Instituto Bíblico KABOD" class="card-logo" />
+          </span>
+          <div>
+            <h1 class="card-title" id="cardHeading">Solicitud de Constancias</h1>
+            <p class="card-subtitle">Instituto Bíblico KABOD</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Formulario principal -->
+      <form class="constancia-form" id="constanciaForm" novalidate>
+        <div class="field-group">
+          <label for="studentName">Nombre del Estudiante:</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-user input-icon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="studentName"
+              name="studentName"
+              placeholder="Nombre completo del estudiante"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="studentCedula">Cédula del Estudiante:</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-id-card input-icon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="studentCedula"
+              name="studentCedula"
+              placeholder="Ej: V-14.120.300"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="constanciaNumber">Número de Constancia:</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-file-lines input-icon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="constanciaNumber"
+              name="constanciaNumber"
+              placeholder="N° IBK-CE-001/26"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="campusLocation">Ubicación del Núcleo:</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-location-dot input-icon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="campusLocation"
+              name="campusLocation"
+              placeholder="Sede Central"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-group-label">Fecha de Emisión:</span>
+          <div class="date-row">
+            <div class="input-icon-wrap input-icon-wrap--compact">
+              <i class="fa-regular fa-calendar input-icon" aria-hidden="true"></i>
+              <input
+                type="number"
+                id="emisionDay"
+                min="1"
+                max="31"
+                placeholder="Día"
+                aria-label="Día de emisión"
+                required
+              />
+            </div>
+
+            <select id="emisionMonth" aria-label="Mes de emisión" required>
+              <option value="">Mes</option>
+              <option value="Enero">Enero</option>
+              <option value="Febrero">Febrero</option>
+              <option value="Marzo">Marzo</option>
+              <option value="Abril">Abril</option>
+              <option value="Mayo">Mayo</option>
+              <option value="Junio">Junio</option>
+              <option value="Julio">Julio</option>
+              <option value="Agosto">Agosto</option>
+              <option value="Septiembre">Septiembre</option>
+              <option value="Octubre">Octubre</option>
+              <option value="Noviembre">Noviembre</option>
+              <option value="Diciembre">Diciembre</option>
+            </select>
+
+            <input
+              type="number"
+              id="emisionYear"
+              min="2000"
+              max="2099"
+              placeholder="Año"
+              aria-label="Año de emisión"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-group-label">Fecha de Ingreso:</span>
+          <div class="date-row">
+            <div class="input-icon-wrap input-icon-wrap--compact">
+              <i class="fa-regular fa-calendar-check input-icon" aria-hidden="true"></i>
+              <input
+                type="number"
+                id="ingresoDay"
+                min="1"
+                max="31"
+                placeholder="Día"
+                aria-label="Día de ingreso"
+                required
+              />
+            </div>
+
+            <select id="ingresoMonth" aria-label="Mes de ingreso" required>
+              <option value="">Mes</option>
+              <option value="Enero">Enero</option>
+              <option value="Febrero">Febrero</option>
+              <option value="Marzo">Marzo</option>
+              <option value="Abril">Abril</option>
+              <option value="Mayo">Mayo</option>
+              <option value="Junio">Junio</option>
+              <option value="Julio">Julio</option>
+              <option value="Agosto">Agosto</option>
+              <option value="Septiembre">Septiembre</option>
+              <option value="Octubre">Octubre</option>
+              <option value="Noviembre">Noviembre</option>
+              <option value="Diciembre">Diciembre</option>
+            </select>
+
+            <input
+              type="number"
+              id="ingresoYear"
+              min="1980"
+              max="2099"
+              placeholder="Año"
+              aria-label="Año de ingreso"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-feedback" id="formFeedback" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-action btn-action--pdf" id="generatePdfBtn">
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            <span>Generar PDF</span>
+          </button>
+
+          <button type="button" class="btn-action btn-action--exit" id="formExitBtn">
+            <i class="fa-solid fa-sign-out-alt" aria-hidden="true"></i>
+            <span>Salir</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal 1: Aviso Importante -->
+  <div class="modal-backdrop is-open" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-hidden="false">
+    <div class="modal-box">
+      <div class="modal-badge modal-badge--gold" aria-hidden="true">
+        <i class="fa-solid fa-circle-info"></i>
+      </div>
+      <h2 class="modal-heading" id="noticeTitle">Aviso Importante</h2>
+      <p class="modal-text">
+        Recuerden incluir los puntos en su número de cédula al registrarse, para que aparezcan correctamente en su constancia de estudio.
+      </p>
+      <div class="modal-actions modal-actions--single">
+        <button type="button" class="btn-modal btn-modal--primary" id="acceptNoticeBtn">
+          <span>Aceptar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Ingrese su número de Cédula -->
+  <div class="modal-backdrop" id="cedulaModal" role="dialog" aria-modal="true" aria-labelledby="cedulaModalTitle" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-badge modal-badge--blue" aria-hidden="true">
+        <i class="fa-solid fa-id-card"></i>
+      </div>
+      <h2 class="modal-heading" id="cedulaModalTitle">Ingrese su número de Cédula</h2>
+      <form class="cedula-form" id="cedulaVerifyForm" novalidate>
+        <div class="input-icon-wrap">
+          <i class="fa-solid fa-hashtag input-icon" aria-hidden="true"></i>
+          <input
+            type="text"
+            id="cedulaPromptInput"
+            placeholder="Ej: 14.120.300 o 14120300"
+            autocomplete="off"
+            required
+          />
+        </div>
+        <p class="cedula-hint">
+          Ejemplos de prueba: <strong>14.120.300</strong> · <strong>18.452.310</strong> · <strong>21.904.512</strong>
+        </p>
+        <p class="cedula-error" id="cedulaError" aria-live="polite"></p>
+        <div class="modal-actions">
+          <button type="submit" class="btn-modal btn-modal--primary" id="verifyCedulaBtn">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            <span>Verificar</span>
+          </button>
+          <button type="button" class="btn-modal btn-modal--muted" id="modalExitBtn">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            <span>Salir</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+</body>
+</html>

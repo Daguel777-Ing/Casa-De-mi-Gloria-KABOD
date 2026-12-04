@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organigrama | Instituto Bíblico KABOD</title>
+  <meta name="description" content="Estructura organizativa y jerárquica oficial del Instituto Bíblico KABOD." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Estilos dedicados -->
+  <link rel="stylesheet" href="css/organigrama.css" />
+  <script src="js/organigrama.js" defer></script>
+</head>
+<body>
+  <div class="org-page">
+    <!-- Barra superior limpia -->
+    <header class="org-topbar">
+      <div class="topbar-brand">
+        <span class="topbar-logo-frame">
+          <img src="assets/logo-kabod.jpg" alt="Logo Instituto Bíblico KABOD" class="topbar-logo" />
+        </span>
+        <h1 class="topbar-title">ORGANIGRAMA — INSTITUTO BÍBLICO KABOD</h1>
+      </div>
+
+      <button type="button" class="btn-exit" id="exitOrgBtn">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Volver / Salir</span>
+      </button>
+    </header>
+
+    <!-- Lienzo principal del Organigrama -->
+    <main class="org-canvas" aria-label="Organigrama jerárquico del Instituto Bíblico KABOD">
+      <p class="org-subtitle">Haz clic en cualquier cargo para ver las funciones generales del área</p>
+
+      <div class="org-tree">
+        <!-- NIVEL 1: DIRECTOR GENERAL -->
+        <div class="tree-level tree-level--director">
+          <button
+            type="button"
+            class="org-node org-node--director"
+            data-role="director"
+            aria-label="Consultar funciones de Director General"
+          >
+            <span class="node-plate" aria-hidden="true"></span>
+            <div class="node-card">
+              <div class="node-badge-row">
+                <i class="fa-solid fa-crown" aria-hidden="true"></i>
+                <span class="node-title">DIRECTOR GENERAL</span>
+              </div>
+
+              <figure class="director-photo-wrap">
+                <img
+                  src="assets/directores.jpg"
+                  alt="Directores Generales del Instituto Bíblico KABOD"
+                  class="director-photo"
+                />
+                <figcaption class="director-caption">Directores Generales</figcaption>
+              </figure>
+            </div>
+          </button>
+        </div>
+
+        <!-- Conector vertical Nivel 1 -> Nivel 2 -->
+        <div class="connector-v connector-v--red" aria-hidden="true"></div>
+
+        <!-- NIVEL 2: SUPERVISOR EJECUTIVO -->
+        <div class="tree-level tree-level--supervisor">
+          <button
+            type="button"
+            class="org-node org-node--supervisor"
+            data-role="supervisor"
+            aria-label="Consultar funciones de Supervisor Ejecutivo"
+          >
+            <span class="node-plate" aria-hidden="true"></span>
+            <div class="node-card">
+              <div class="node-icon-box node-icon-box--blue" aria-hidden="true">
+                <i class="fa-solid fa-user-tie"></i>
+              </div>
+              <span class="node-title">Supervisor Ejecutivo</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Conector árbol Nivel 2 -> Nivel 3 (4 coordinaciones) -->
+        <div class="connector-branch" aria-hidden="true">
+          <span class="branch-stem"></span>
+          <span class="branch-bar"></span>
+        </div>
+
+        <!-- NIVEL 3: 4 COORDINACIONES -->
+        <div class="tree-level tree-level--coords">
+          <div class="coord-branch">
+            <span class="coord-drop" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="org-node org-node--coord"
+              data-role="academico"
+              aria-label="Consultar funciones de Coordinador Académico"
+            >
+              <span class="node-plate" aria-hidden="true"></span>
+              <div class="node-card">
+                <div class="node-icon-box node-icon-box--green" aria-hidden="true">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="node-title">Coordinador Académico</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="coord-branch">
+            <span class="coord-drop" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="org-node org-node--coord"
+              data-role="control"
+              aria-label="Consultar funciones de Coordinador Control de Estudio"
+            >
+              <span class="node-plate" aria-hidden="true"></span>
+              <div class="node-card">
+                <div class="node-icon-box node-icon-box--green" aria-hidden="true">
+                  <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <span class="node-title">Coordinador Control de Estudio</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="coord-branch">
+            <span class="coord-drop" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="org-node org-node--coord"
+              data-role="tecnologia"
+              aria-label="Consultar funciones de Coordinador Tecnología"
+            >
+              <span class="node-plate" aria-hidden="true"></span>
+              <div class="node-card">
+                <div class="node-icon-box node-icon-box--green" aria-hidden="true">
+                  <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <span class="node-title">Coordinador Tecnología</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="coord-branch">
+            <span class="coord-drop" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="org-node org-node--coord"
+              data-role="finanzas"
+              aria-label="Consultar funciones de Coordinador Finanzas"
+            >
+              <span class="node-plate" aria-hidden="true"></span>
+              <div class="node-card">
+                <div class="node-icon-box node-icon-box--green" aria-hidden="true">
+                  <i class="fa-solid fa-coins"></i>
+                </div>
+                <span class="node-title">Coordinador Finanzas</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Funciones del Cargo -->
+  <div class="modal-backdrop" id="roleModal" role="dialog" aria-modal="true" aria-labelledby="roleModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header" id="roleModalHeader">
+        <div class="modal-title-group">
+          <span class="modal-icon" id="roleModalIcon"><i class="fa-solid fa-sitemap" aria-hidden="true"></i></span>
+          <div>
+            <p class="modal-kicker" id="roleModalLevel">Nivel Directivo</p>
+            <h2 class="modal-title" id="roleModalTitle">Cargo</h2>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeRoleModal" aria-label="Cerrar ventana">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="roleModalBody"></div>
+    </div>
+  </div>
+</body>
+</html>
